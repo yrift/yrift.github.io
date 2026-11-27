@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sıcak Dürüm Döner · Kapışma</title>
+<meta name="description" content="Arkadaşın seni Sıcak Dürüm Döner'de kapışmaya çağırıyor.">
+<meta property="og:title" content="Sıcak Dürüm'de kapışalım!">
+<meta property="og:description" content="Aynı müşteri iki tezgâhta. Doğru tabağı önce veren kapar.">
+<meta property="og:image" content="https://yrift.github.io/sd/icon.png">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#3e2723; --card:#fff3e0; --ink:#4e342e; --soft:#6d4c41; --btn:#e65100; --gold:#f4c46a; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 0%, #6d4c41, var(--bg) 70%);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink);
+         display:flex; align-items:center; justify-content:center; padding:16px; }
+  .card { background:var(--card); border:4px solid var(--gold); border-radius:24px; max-width:420px; width:100%;
+          padding:24px 20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  img { width:96px; height:96px; border-radius:22px; }
+  h1 { font-size:24px; margin:12px 0 4px; }
+  p { color:var(--soft); margin:6px 0; line-height:1.4; }
+  .code { display:inline-block; margin:14px 0 6px; padding:8px 22px; background:#fff; border:4px solid var(--gold);
+          border-radius:18px; font-size:44px; font-weight:900; letter-spacing:12px; padding-left:34px; }
+  a.btn { display:block; margin:12px 0 0; padding:15px; border-radius:16px; background:var(--btn); color:#fff;
+          font-size:19px; font-weight:800; text-decoration:none; box-shadow:0 4px 0 #8d3a00; }
+  a.btn.alt { background:#fff; color:var(--ink); border:2px solid var(--soft); box-shadow:none; font-size:16px; }
+  .hide { display:none !important; }
+  small { display:block; margin-top:14px; color:var(--soft); }
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="icon.png" alt="">
+  <h1 id="t">Sıcak Dürüm'de kapışalım!</h1>
+  <p id="s">Aynı müşteri iki tezgâhta. Doğru tabağı önce veren kapar.</p>
+  <div id="codebox" class="hide">
+    <p id="cl">Oda kodu</p>
+    <div class="code" id="code"></div>
+  </div>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.wallex.sicakdurum">Google Play'den indir</a>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id6833508925">App Store'dan indir</a>
+  <a class="btn alt hide" id="open" href="#">Oyun yüklü · Aç</a>
+  <small id="n"></small>
+</main>
+<script>
+(function () {
+  var k = (new URLSearchParams(location.search).get('k') || '').trim().toUpperCase();
+  if (!/^[A-Z0-9]{4}$/.test(k)) k = '';
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var tr = /^tr/i.test(navigator.language || '');
+  var L = tr ? {
+    room: 'Oda kodu',
+    play: "Google Play'den indir", ios: "App Store'dan indir", open: 'Oyun yüklü · Odaya gir',
+    nAndroid: 'Oyunu kurup açınca seni doğrudan bu odaya sokar.',
+    nIos: 'Oyunu kurunca Kapışma → kodu yaz: ',
+    nPc: 'Bağlantıyı telefonunda aç.'
+  } : {
+    room: 'Room code',
+    play: 'Get it on Google Play', ios: 'Download on the App Store', open: 'I have the game · Join the room',
+    nAndroid: 'Install and open the game: it takes you straight into this room.',
+    nIos: 'After installing: Face-off → type the code ',
+    nPc: 'Open this link on your phone.'
+  };
+  if (!tr) {
+    document.documentElement.lang = 'en';
+    document.getElementById('t').textContent = 'Face me in Sıcak Dürüm!';
+    document.getElementById('s').textContent = 'The same customer at two counters. The first right plate takes him.';
+  }
+  document.getElementById('cl').textContent = L.room;
+  var play = document.getElementById('play'), app = document.getElementById('ios'), open = document.getElementById('open');
+  play.textContent = L.play; app.textContent = L.ios;
+  if (k) {
+    document.getElementById('code').textContent = k;
+    document.getElementById('codebox').className = '';
+    // Play hands this to the game's first open (install referrer).
+    play.href += '&referrer=' + encodeURIComponent('k=' + k);
+  }
+  var n = document.getElementById('n');
+  if (android) {
+    app.className += ' hide';
+    if (k) {
+      open.textContent = L.open;
+      open.href = 'intent://yrift.github.io/sd/?k=' + k + '#Intent;scheme=https;package=com.wallex.sicakdurum;S.browser_fallback_url=' + encodeURIComponent(play.href) + ';end';
+      open.className = 'btn alt';
+    }
+    n.textContent = L.nAndroid;
+  } else if (ios) {
+    play.className += ' hide';
+    n.textContent = k ? L.nIos + k : '';
+  } else {
+    n.textContent = L.nPc;
+  }
+})();
+</script>
+</body>
+</html>

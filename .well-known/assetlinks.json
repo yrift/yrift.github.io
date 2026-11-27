@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wallex.sicakdurum",
+      "sha256_cert_fingerprints": [
+        "ED:EA:75:F9:47:58:64:D2:4E:F9:07:91:27:F4:C0:74:F6:76:AE:98:59:5D:6C:78:D4:CB:57:94:0B:CB:28:95",
+        "70:DC:3C:50:09:E8:C1:F4:F6:83:CA:A2:08:B5:41:7E:40:CC:0B:38:0F:78:DE:C6:47:4B:3B:B3:D4:73:5F:15",
+        "D5:5F:DE:E7:75:6C:8C:A8:C7:E0:0C:E5:E7:79:E4:1A:19:6C:B0:AD:21:48:3E:A1:B1:AB:B3:A9:6E:2A:41:0B",
+        "04:70:A7:57:40:97:B3:2D:7D:9F:B6:6D:27:34:9E:D4:E1:57:3D:F6:35:57:FF:88:D5:8E:D9:27:04:0B:72:84"
+      ]
+    }
+  }
+]
