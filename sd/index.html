@@ -6,7 +6,7 @@
 <title>Sıcak Dürüm Döner · Kapışma</title>
 <meta name="description" content="Arkadaşın seni Sıcak Dürüm Döner'de kapışmaya çağırıyor.">
 <meta property="og:title" content="Sıcak Dürüm'de kapışalım!">
-<meta property="og:description" content="Aynı müşteri iki tezgâhta. Doğru tabağı önce veren kapar.">
+<meta property="og:description" content="Arkadaşın seni çağırıyor: tezgâhta kapışma ya da gökyüzüne zurna dürüm. Geçebilir misin?">
 <meta property="og:image" content="https://yrift.github.io/sd/icon.png">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex">
@@ -48,6 +48,11 @@
 (function () {
   var k = (new URLSearchParams(location.search).get('k') || '').trim().toUpperCase();
   if (!/^[A-Z0-9]{4}$/.test(k)) k = '';
+  // A Zurna dare (lib/game/zurna_dare.dart): z = cm, l = layers, n = name.
+  var q = new URLSearchParams(location.search);
+  var z = (q.get('z') || '').trim(), zl = (q.get('l') || '').trim(), zn = (q.get('n') || '').trim().slice(0, 24);
+  if (k || !/^[0-9]{1,5}$/.test(z) || +z < 1 || +z > 30000) z = '';
+  if (!/^[0-9]{1,4}$/.test(zl)) zl = '';
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
   var tr = /^tr/i.test(navigator.language || '');
@@ -56,13 +61,23 @@
     play: "Google Play'den indir", ios: "App Store'dan indir", open: 'Oyun yüklü · Odaya gir',
     nAndroid: 'Oyunu kurup açınca seni doğrudan bu odaya sokar.',
     nIos: 'Oyunu kurunca Kapışma → kodu yaz: ',
-    nPc: 'Bağlantıyı telefonunda aç.'
+    nPc: 'Bağlantıyı telefonunda aç.',
+    zt: function (who, m) { return who + ' ' + m + ' metre zurna dürüm sardı!'; },
+    zs: 'Geçebilir misin? Kat kat lavaş, domates, et: tam üstüne bırak, gökyüzüne çık.',
+    zwho: 'Arkadaşın', zopen: 'Oyun yüklü · Zurnaya geç',
+    zAndroid: 'Oyunu kurup açınca bu zurna seni gökyüzünde bekler.',
+    zIos: 'Oyunu kurunca menüden Zurna\'ya gir.'
   } : {
     room: 'Room code',
     play: 'Get it on Google Play', ios: 'Download on the App Store', open: 'I have the game · Join the room',
     nAndroid: 'Install and open the game: it takes you straight into this room.',
     nIos: 'After installing: Face-off → type the code ',
-    nPc: 'Open this link on your phone.'
+    nPc: 'Open this link on your phone.',
+    zt: function (who, m) { return who + ' wrapped a ' + m + ' m zurna dürüm!'; },
+    zs: 'Can you beat it? Wrap, tomato, meat, layer on layer: drop it dead on and reach the sky.',
+    zwho: 'Your friend', zopen: 'I have the game · Beat it',
+    zAndroid: 'Install and open the game: this zurna waits for you in the sky.',
+    zIos: 'After installing, open Zurna from the menu.'
   };
   if (!tr) {
     document.documentElement.lang = 'en';
@@ -78,6 +93,15 @@
     // Play hands this to the game's first open (install referrer).
     play.href += '&referrer=' + encodeURIComponent('k=' + k);
   }
+  var m = z ? (+z / 100).toFixed(1) : '';
+  if (z) {
+    if (tr) m = m.replace('.', ',');
+    document.getElementById('t').textContent = L.zt(zn || L.zwho, m);
+    document.getElementById('s').textContent = L.zs;
+    document.title = 'Sıcak Dürüm Döner · Zurna';
+    var ref = 'z=' + z + (zl ? '&l=' + zl : '') + (zn ? '&n=' + encodeURIComponent(zn) : '');
+    play.href += '&referrer=' + encodeURIComponent(ref);
+  }
   var n = document.getElementById('n');
   if (android) {
     app.className += ' hide';
@@ -87,9 +111,15 @@
       open.className = 'btn alt';
     }
     n.textContent = L.nAndroid;
+    if (z) {
+      open.textContent = L.zopen;
+      open.href = 'intent://yrift.github.io/sd/' + location.search + '#Intent;scheme=https;package=com.wallex.sicakdurum;S.browser_fallback_url=' + encodeURIComponent(play.href) + ';end';
+      open.className = 'btn alt';
+      n.textContent = L.zAndroid;
+    }
   } else if (ios) {
     play.className += ' hide';
-    n.textContent = k ? L.nIos + k : '';
+    n.textContent = z ? L.zIos : (k ? L.nIos + k : '');
   } else {
     n.textContent = L.nPc;
   }
