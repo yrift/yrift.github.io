@@ -1,0 +1,5 @@
+{
+  "android": {"min": 0, "recommended": 0},
+  "ios": {"min": 0, "recommended": 0},
+  "runner": true
+}
